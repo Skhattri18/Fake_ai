@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fake AI</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <section id="auth-screen" class="auth-screen" aria-labelledby="auth-title">
+        <div class="auth-card">
+            <div class="brand-mark" aria-hidden="true">✦</div>
+            <h1 id="auth-title">Welcome to Fake AI</h1>
+            <p class="auth-intro">Choose how you would like to start chatting.</p>
+            <div id="choice-panel" class="choice-panel">
+                <button id="continue-guest-btn" class="choice-button primary"><span>Continue as Guest</span><small>Private history stays in this browser</small></button>
+                <button class="choice-button" data-auth-view="login"><span>Login</span><small>Open your saved account chats</small></button>
+                <button class="choice-button" data-auth-view="register"><span>Register</span><small>Create an account for your history</small></button>
+            </div>
+            <form id="login-form" class="auth-form hidden">
+                <h2>Login</h2>
+                <label>Email <input id="login-email" type="email" autocomplete="email" required></label>
+                <label>Password <input id="login-password" type="password" autocomplete="current-password" minlength="8" required></label>
+                <button class="primary" type="submit">Login</button>
+                <button class="text-button" type="button" data-auth-view="choices">Back</button>
+            </form>
+            <form id="register-form" class="auth-form hidden">
+                <h2>Create your account</h2>
+                <label>Username <input id="register-username" type="text" autocomplete="username" minlength="3" maxlength="50" required></label>
+                <label>Email <input id="register-email" type="email" autocomplete="email" required></label>
+                <label>Password <input id="register-password" type="password" autocomplete="new-password" minlength="8" required></label>
+                <button class="primary" type="submit">Create account</button>
+                <button class="text-button" type="button" data-auth-view="choices">Back</button>
+            </form>
+            <p id="auth-error" class="form-error" role="alert"></p>
+        </div>
+    </section>
+
+    <div id="app-shell" class="app-container hidden">
+        <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+        <aside id="sidebar" class="sidebar" aria-label="Conversation navigation">
+            <div class="sidebar-header">
+                <div class="brand"><span class="brand-mark small">✦</span> Fake AI</div>
+                <button id="new-chat-btn" class="new-chat-btn">＋ New chat</button>
+            </div>
+            <div class="chat-history">
+                <div class="history-heading"><span>Recent chats</span><span id="mode-badge" class="mode-badge"></span></div>
+                <div id="conversation-list" class="conversation-list" aria-live="polite"></div>
+            </div>
+            <div class="sidebar-footer"><span id="account-label">Guest</span><button id="logout-btn" class="text-button">Change mode</button></div>
+        </aside>
+        <main class="main-content">
+            <header class="topbar">
+                <button id="menu-btn" class="menu-button" aria-label="Open chat history">☰</button>
+                <h2 id="conversation-title">New chat</h2>
+                <div id="user-profile" class="user-profile" aria-label="Current user">G</div>
+            </header>
+            <section id="chat-area" class="chat-area" aria-live="polite">
+                <div id="welcome-screen" class="welcome-screen"><div class="welcome-icon" aria-hidden="true">✦</div><h1>How can I help you today?</h1><p>Start a new conversation and ask Fake AI anything.</p></div>
+            </section>
+            <div class="input-container">
+                <div class="input-box"><textarea id="message-input" placeholder="Message Fake AI…" rows="1" aria-label="Message Fake AI"></textarea><button id="send-btn" aria-label="Send message" title="Send message">↑</button></div>
+                <p id="chat-error" class="chat-error" role="alert"></p>
+                <p class="disclaimer">Fake AI can make mistakes. Check important information.</p>
+            </div>
+        </main>
+    </div>
+    <script src="js/app.js"></script>
+</body>
+</html>

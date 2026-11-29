@@ -1,0 +1,44 @@
+backend
+
+cd /Users/frieda/fake_ai
+source .venv/bin/activate
+python test_api_flows.py
+python test_live_guest_flow.py
+
+frontend
+
+cd /Users/frieda/fake_ai/frontend
+python3 -m http.server 5500
+
+
+
+
+# start up
+
+
+
+After restarting your computer, use four terminals in this order.
+1. PostgreSQL: start it using the method you originally installed it with, then verify:
+cd /Users/frieda/fake_ai
+source .venv/bin/activate
+python test_db.py
+
+2. Ollama: first check it:
+ollama list
+If it cannot connect, start it in its own terminal:
+ollama serve
+If it says the address is already in use, Ollama is already running—leave it alone.
+
+3. Backend: in a new terminal:
+cd /Users/frieda/fake_ai
+source .venv/bin/activate
+uvicorn backend.app.main:app --reload --host 127.0.0.1 --port 8000
+Verify in another terminal:
+curl http://127.0.0.1:8000/health
+
+4. Frontend: in another new terminal:
+cd /Users/frieda/fake_ai/frontend
+python3 -m http.server 5500
+Then visit http://127.0.0.1:5500.
+
+Do not rerun the migration or create_tables.py during normal startup.
