@@ -3,68 +3,162 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="dark">
     <title>Fake AI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800&family=Space+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+    <div class="bg" aria-hidden="true">
+        <div class="bg-stars"></div>
+        <div class="bg-nebula"></div>
+        <div class="bg-grid"></div>
+        <div class="bg-scan"></div>
+    </div>
+
+    <!-- AUTH -->
     <section id="auth-screen" class="auth-screen" aria-labelledby="auth-title">
-        <div class="auth-card">
-            <div class="brand-mark" aria-hidden="true">✦</div>
-            <h1 id="auth-title">Welcome to Fake AI</h1>
-            <p class="auth-intro">Choose how you would like to start chatting.</p>
+        <div class="auth-card hud-frame">
+            <span class="hud-corner tl"></span><span class="hud-corner tr"></span>
+            <span class="hud-corner bl"></span><span class="hud-corner br"></span>
+
+            <div class="orb" aria-hidden="true"><span class="orb-core"></span></div>
+            <p class="eyebrow">// Neural interface online</p>
+            <h1 id="auth-title" class="display">FAKE<span class="accent">·</span>AI</h1>
+            <p class="auth-intro">Choose how you want to connect.</p>
+
             <div id="choice-panel" class="choice-panel">
-                <button id="continue-guest-btn" class="choice-button primary"><span>Continue as Guest</span><small>Private history stays in this browser</small></button>
-                <button class="choice-button" data-auth-view="login"><span>Login</span><small>Open your saved account chats</small></button>
-                <button class="choice-button" data-auth-view="register"><span>Register</span><small>Create an account for your history</small></button>
+                <button id="continue-guest-btn" class="choice-button featured" type="button">
+                    <span class="choice-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>
+                    </span>
+                    <span class="choice-text"><span>Continue as Guest</span><small>Instant access · history stays in this browser</small></span>
+                </button>
+                <button class="choice-button" data-auth-view="login" type="button">
+                    <span class="choice-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3"/></svg>
+                    </span>
+                    <span class="choice-text"><span>Log in</span><small>Open your saved account chats</small></span>
+                </button>
+                <button class="choice-button" data-auth-view="register" type="button">
+                    <span class="choice-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM19 8v6M22 11h-6"/></svg>
+                    </span>
+                    <span class="choice-text"><span>Create account</span><small>Keep your history across devices</small></span>
+                </button>
             </div>
-            <form id="login-form" class="auth-form hidden">
-                <h2>Login</h2>
+
+            <form id="login-form" class="auth-form hidden" novalidate>
+                <h2>Log in</h2>
                 <label>Email <input id="login-email" type="email" autocomplete="email" required></label>
-                <label>Password <input id="login-password" type="password" autocomplete="current-password" minlength="8" required></label>
-                <button class="primary" type="submit">Login</button>
-                <button class="text-button" type="button" data-auth-view="choices">Back</button>
+                <label>Password <input id="login-password" type="password" autocomplete="current-password" required></label>
+                <button class="btn-primary" type="submit"><span>Log in</span></button>
+                <button class="text-button" type="button" data-auth-view="choices">← Back</button>
             </form>
-            <form id="register-form" class="auth-form hidden">
+
+            <form id="register-form" class="auth-form hidden" novalidate>
                 <h2>Create your account</h2>
                 <label>Username <input id="register-username" type="text" autocomplete="username" minlength="3" maxlength="50" required></label>
                 <label>Email <input id="register-email" type="email" autocomplete="email" required></label>
-                <label>Password <input id="register-password" type="password" autocomplete="new-password" minlength="8" required></label>
-                <button class="primary" type="submit">Create account</button>
-                <button class="text-button" type="button" data-auth-view="choices">Back</button>
+                <label>Password <input id="register-password" type="password" autocomplete="new-password" minlength="8" required>
+                    <small class="hint">At least 8 characters</small>
+                </label>
+                <button class="btn-primary" type="submit"><span>Create account</span></button>
+                <button class="text-button" type="button" data-auth-view="choices">← Back</button>
             </form>
+
             <p id="auth-error" class="form-error" role="alert"></p>
         </div>
     </section>
 
+    <!-- APP -->
     <div id="app-shell" class="app-container hidden">
         <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+
         <aside id="sidebar" class="sidebar" aria-label="Conversation navigation">
             <div class="sidebar-header">
-                <div class="brand"><span class="brand-mark small">✦</span> Fake AI</div>
-                <button id="new-chat-btn" class="new-chat-btn">＋ New chat</button>
+                <div class="brand">
+                    <span class="orb small" aria-hidden="true"><span class="orb-core"></span></span>
+                    <span class="brand-name">FAKE<span class="accent">·</span>AI</span>
+                </div>
+                <button id="new-chat-btn" class="new-chat-btn" type="button">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+                    New chat
+                    <kbd>⌘K</kbd>
+                </button>
+                <label class="search">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+                    <input id="search-input" type="search" placeholder="Search chats" aria-label="Search chats">
+                </label>
             </div>
+
             <div class="chat-history">
-                <div class="history-heading"><span>Recent chats</span><span id="mode-badge" class="mode-badge"></span></div>
-                <div id="conversation-list" class="conversation-list" aria-live="polite"></div>
+                <div class="history-heading"><span>Chat log</span><span id="mode-badge" class="mode-badge"></span></div>
+                <ul id="conversation-list" class="conversation-list" aria-live="polite"></ul>
             </div>
-            <div class="sidebar-footer"><span id="account-label">Guest</span><button id="logout-btn" class="text-button">Change mode</button></div>
+
+            <div class="sidebar-footer">
+                <div id="user-profile" class="avatar" aria-hidden="true">G</div>
+                <div class="account">
+                    <span id="account-label" class="account-name">Guest</span>
+                    <span class="status"><span class="status-dot"></span><span id="status-text">Online</span></span>
+                </div>
+                <button id="logout-btn" class="icon-button" type="button" title="Switch mode / log out" aria-label="Switch mode or log out">
+                    <svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>
+                </button>
+            </div>
         </aside>
+
         <main class="main-content">
             <header class="topbar">
-                <button id="menu-btn" class="menu-button" aria-label="Open chat history">☰</button>
-                <h2 id="conversation-title">New chat</h2>
-                <div id="user-profile" class="user-profile" aria-label="Current user">G</div>
+                <button id="menu-btn" class="icon-button menu-button" type="button" aria-label="Open chat history">
+                    <svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+                </button>
+                <div class="topbar-title">
+                    <span class="eyebrow">Session</span>
+                    <h2 id="conversation-title">New chat</h2>
+                </div>
+                <div class="topbar-meta"><span class="status-dot"></span><span>Model online</span></div>
             </header>
+
             <section id="chat-area" class="chat-area" aria-live="polite">
-                <div id="welcome-screen" class="welcome-screen"><div class="welcome-icon" aria-hidden="true">✦</div><h1>How can I help you today?</h1><p>Start a new conversation and ask Fake AI anything.</p></div>
+                <div id="welcome-screen" class="welcome-screen">
+                    <div class="orb large" aria-hidden="true"><span class="orb-core"></span></div>
+                    <h1 class="welcome-title">How can I help you today?</h1>
+                    <p>Ask anything. Fake AI runs on your own machine.</p>
+                    <div class="suggestions">
+                        <button class="suggestion" type="button" data-prompt="Explain quantum entanglement like I'm 12.">
+                            <span class="suggestion-tag">EXPLAIN</span>Quantum entanglement, simply
+                        </button>
+                        <button class="suggestion" type="button" data-prompt="Write a Python function that checks whether a string is a palindrome, with tests.">
+                            <span class="suggestion-tag">CODE</span>A palindrome checker in Python
+                        </button>
+                        <button class="suggestion" type="button" data-prompt="Give me 5 creative names for a sci-fi space station, each with a one-line backstory.">
+                            <span class="suggestion-tag">CREATE</span>Names for a space station
+                        </button>
+                        <button class="suggestion" type="button" data-prompt="Help me plan a productive study schedule for one week.">
+                            <span class="suggestion-tag">PLAN</span>A one-week study schedule
+                        </button>
+                    </div>
+                </div>
+                <div id="messages" class="messages"></div>
             </section>
+
             <div class="input-container">
-                <div class="input-box"><textarea id="message-input" placeholder="Message Fake AI…" rows="1" aria-label="Message Fake AI"></textarea><button id="send-btn" aria-label="Send message" title="Send message">↑</button></div>
                 <p id="chat-error" class="chat-error" role="alert"></p>
-                <p class="disclaimer">Fake AI can make mistakes. Check important information.</p>
+                <div class="input-box">
+                    <textarea id="message-input" placeholder="Transmit a message…" rows="1" maxlength="8000" aria-label="Message Fake AI"></textarea>
+                    <button id="send-btn" class="send-btn" type="button" aria-label="Send message" title="Send (Enter)" disabled>
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+                    </button>
+                </div>
+                <p class="disclaimer"><kbd>Enter</kbd> to send · <kbd>Shift</kbd>+<kbd>Enter</kbd> for a new line · Fake AI can make mistakes.</p>
             </div>
         </main>
     </div>
+
     <script src="js/app.js"></script>
 </body>
 </html>
