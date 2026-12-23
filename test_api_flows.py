@@ -99,7 +99,7 @@ def run() -> None:
             "email": f"test_{suffix}@example.com",
             "password": "temporary-test-password"
         })
-        assert registration.status_code == 200, registration.text
+        assert registration.status_code == 201, registration.text
         user_id = registration.json()["id"]
 
         login = client.post("/users/login", json={
